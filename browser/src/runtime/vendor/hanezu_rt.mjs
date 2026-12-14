@@ -81,14 +81,6 @@ export class HanezuRT {
       this.free(c);
     }
   }
-  loadKanalizer(bytes) {
-    const b = this.put(bytes);
-    try {
-      return new Kanalizer(this, this.check(this.x.hz_kanalizer_new(b.p, b.n), "loadKanalizer"));
-    } finally {
-      this.free(b);
-    }
-  }
   loadTsqyomi(onnxBytes) {
     const b = this.put(onnxBytes);
     try {
@@ -135,25 +127,6 @@ class TTS {
   }
   free() {
     this.rt.x.hz_tts_free(this.h);
-  }
-}
-
-const KANA = ["<sos>", "<eos>", ..."ァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヲンヴー"];
-class Kanalizer {
-  constructor(rt, h) {
-    this.rt = rt;
-    this.h = h;
-  }
-  ids(word, maxLength = 0) {
-    const rt = this.rt;
-    const n = rt.withBuffers([new TextEncoder().encode(word)], (p) => rt.x.hz_kanalizer_decode(this.h, p, new TextEncoder().encode(word).length, maxLength));
-    return Array.from(new Int32Array(rt.mem, rt.x.hz_kanalizer_buf(this.h), n));
-  }
-  read(word) {
-    return this.ids(word).map((i) => KANA[i]).join("");
-  }
-  free() {
-    this.rt.x.hz_kanalizer_free(this.h);
   }
 }
 

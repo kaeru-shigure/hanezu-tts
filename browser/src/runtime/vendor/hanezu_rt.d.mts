@@ -9,10 +9,6 @@ export interface RuntimeTTS {
   buffer(which: number): Float32Array<ArrayBuffer>;
   free(): void;
 }
-export interface RuntimeKanalizer {
-  read(word: string): string;
-  free(): void;
-}
 export interface RuntimeTsqyomi {
   readonly classes: number;
   run(
@@ -29,6 +25,5 @@ export class HanezuRT {
     bytes: Uint8Array<ArrayBuffer> | WebAssembly.Module,
   ): Promise<HanezuRT>;
   loadTTS(weights: Uint8Array<ArrayBuffer>, config: string): RuntimeTTS;
-  loadKanalizer(weights: Uint8Array<ArrayBuffer>): RuntimeKanalizer;
   loadTsqyomi(model: Uint8Array<ArrayBuffer>): RuntimeTsqyomi;
 }

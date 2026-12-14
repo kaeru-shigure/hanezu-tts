@@ -51,6 +51,24 @@ tts = HanezuTTS.load(device="auto")
 audio = tts.synthesize("こんにちは。", speed=1.0)  # float32のNumPy配列、tts.sample_rate Hz
 ```
 
+## 英語と数字・単位の読み
+
+Python 版とブラウザ版は、Mecari の `foreign_to_kana` を追加学習したモデルと C++ 製の読み変換を共用します。ビルド済みの WASM、モデル、外部辞書を同梱しているため、利用時に C++ や Emscripten の準備は不要です。
+
+```python
+from hanezu_tts.frontend import normalize_text
+
+print(normalize_text("Anthropicのモデルを1minで試す。"))
+# アンソロピックのモデルをイップンで試す。
+
+print(normalize_text("Wi-FiとUSB-C、FYI、TCP / IP、5GB/s"))
+# ワイファイとユーエスビーシー、エフワイアイ、ティーシーピーアイピー、ゴギガバイトマイビョウ
+```
+
+[補正辞書](src/hanezu_tts/mecari_data/corrections.tsv) と [単位表](src/hanezu_tts/mecari_data/units.tsv) を編集すると、WASM を変更せずに読みを指定できます。[変換範囲、辞書の更新方法、テスト、開発者向けビルド手順](mecari/README.md) を参照してください。
+
 ## LICENSE
 
 MIT License
+
+第三者のソース、モデル、辞書にはそれぞれの利用条件が適用されます。[英語読みの出典](src/hanezu_tts/mecari_data/licenses/README.md) と [ブラウザ版のライセンス](browser/public/licenses/NOTICE.txt) を参照してください。

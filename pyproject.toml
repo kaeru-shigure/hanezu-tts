@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hanezu-tts"
-version = "0.1.0"
+version = "0.1.3"
 description = "朱華TTS: standalone inference-only compact Japanese TTS (PyTorch)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,7 +12,7 @@ license = "MIT"
 dependencies = [
   "torch>=2.4",
   "numpy>=1.24,<3",
-  "e2k>=0.7,<1",
+  "wasmtime>=30",
   "safetensors>=0.4,<1",
   "soundfile>=0.12,<1",
   "huggingface_hub>=0.24",
@@ -30,4 +30,4 @@ hanezu-tts = "hanezu_tts.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"hanezu_tts" = ["web/index.html"]
+"hanezu_tts" = ["web/index.html", "mecari_data/*", "mecari_data/licenses/*"]

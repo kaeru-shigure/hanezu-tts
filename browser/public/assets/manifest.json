@@ -1,5 +1,5 @@
 {
-  "version": "654bbce9661b453c80bea4bf168fed2c",
+  "version": "c5bef9adc2436df9720824091b802022",
   "assets": [
     {
       "id": "openjtalk/system.hzd.gz:0",
@@ -65,33 +65,6 @@
       "bytes": 797518
     },
     {
-      "id": "ngram.json:0",
-      "file": "ngram.json",
-      "part": 0,
-      "label": "英単語判定 1/2",
-      "group": "英語辞書",
-      "url": "assets/data/ngram.json.00.bin?v=18d823de8d534917b40ab8ec6053a7b4",
-      "bytes": 9000000
-    },
-    {
-      "id": "ngram.json:1",
-      "file": "ngram.json",
-      "part": 1,
-      "label": "英単語判定 2/2",
-      "group": "英語辞書",
-      "url": "assets/data/ngram.json.01.bin?v=18d823de8d534917b40ab8ec6053a7b4",
-      "bytes": 2163531
-    },
-    {
-      "id": "kanalizer-dataset.jsonl:0",
-      "file": "kanalizer-dataset.jsonl",
-      "part": 0,
-      "label": "英単語の読み辞書",
-      "group": "英語辞書",
-      "url": "https://huggingface.co/datasets/VOICEVOX/kanalizer-dataset/resolve/9920e8f5503e17a8b0647e0265e47923255df5dd/dataset/dataset.jsonl",
-      "bytes": 5570765
-    },
-    {
       "id": "tsqyomi/model.onnx:0",
       "file": "tsqyomi/model.onnx",
       "part": 0,
@@ -117,15 +90,6 @@
       "group": "読み推定",
       "url": "https://huggingface.co/tsukumijima/tsqyomi-models/resolve/917a89d2c93420d1c43213c1e0232b25f7a6aa5f/v6/metadata.json",
       "bytes": 46404
-    },
-    {
-      "id": "kanalizer.safetensors:0",
-      "file": "kanalizer.safetensors",
-      "part": 0,
-      "label": "c2k.safetensors",
-      "group": "英語辞書",
-      "url": "https://huggingface.co/VOICEVOX/kanalizer-model/resolve/223ea6044503992673ea8d24cb9c39082dab7497/model/c2k.safetensors",
-      "bytes": 4449826
     },
     {
       "id": "config.json:0",
@@ -160,8 +124,8 @@
       "part": 0,
       "label": "音声推論ランタイム (SIMD)",
       "group": "音声モデル",
-      "url": "runtime/hanezu_rt.wasm?v=b392318e4fc6afb0",
-      "bytes": 349644
+      "url": "runtime/hanezu_rt.wasm?v=4d5555003faab7a3",
+      "bytes": 335320
     },
     {
       "id": "runtime/hanezu_rt.relaxed.wasm:0",
@@ -169,8 +133,71 @@
       "part": 0,
       "label": "音声推論ランタイム (relaxed SIMD)",
       "group": "音声モデル",
-      "url": "runtime/hanezu_rt.relaxed.wasm?v=56cab4984d85291e",
-      "bytes": 348280
+      "url": "runtime/hanezu_rt.relaxed.wasm?v=f07fa43fac79025f",
+      "bytes": 334058
+    },
+    {
+      "id": "mecari/reader.wasm:0",
+      "file": "mecari/reader.wasm",
+      "part": 0,
+      "label": "Mecari 読み変換",
+      "group": "英語辞書",
+      "url": "mecari/reader.wasm?v=3096f76dc0a24b77",
+      "bytes": 538115
+    },
+    {
+      "id": "mecari/romaji.bin:0",
+      "file": "mecari/romaji.bin",
+      "part": 0,
+      "label": "ローマ字変換表",
+      "group": "英語辞書",
+      "url": "mecari/romaji.bin?v=8beacbad4a7f0159",
+      "bytes": 4056
+    },
+    {
+      "id": "mecari/foreign_to_kana.bin:0",
+      "file": "mecari/foreign_to_kana.bin",
+      "part": 0,
+      "label": "英語の読みモデル",
+      "group": "英語辞書",
+      "url": "mecari/foreign_to_kana.bin?v=c0c5054891b4050d",
+      "bytes": 4309232
+    },
+    {
+      "id": "mecari/base.bin:0",
+      "file": "mecari/base.bin",
+      "part": 0,
+      "label": "英語の読み候補生成",
+      "group": "英語辞書",
+      "url": "mecari/base.bin?v=1e84189d7b74b5e3",
+      "bytes": 1885512
+    },
+    {
+      "id": "mecari/rank.bin.gz:0",
+      "file": "mecari/rank.bin.gz",
+      "part": 0,
+      "label": "読み候補の評価モデルと頻度表",
+      "group": "英語辞書",
+      "url": "mecari/rank.bin.gz?v=590e0b285b329069",
+      "bytes": 4918003
+    },
+    {
+      "id": "mecari/corrections.tsv:0",
+      "file": "mecari/corrections.tsv",
+      "part": 0,
+      "label": "英語の固定読み",
+      "group": "英語辞書",
+      "url": "mecari/corrections.tsv?v=b4ee90fe44491199",
+      "bytes": 1992248
+    },
+    {
+      "id": "mecari/units.tsv:0",
+      "file": "mecari/units.tsv",
+      "part": 0,
+      "label": "単位の読み",
+      "group": "英語辞書",
+      "url": "mecari/units.tsv?v=108ec52e1c671ae2",
+      "bytes": 2586
     }
   ]
 }

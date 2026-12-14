@@ -20,9 +20,11 @@ Data:
   HanezuTTS converts the pinned system dictionary to HZD1/HZP1: compressed
   radix index and shared feature strings, retaining all entries and features.
   SudachiDict core 20261015 (Apache-2.0)
-  e2k 0.7.0 ngram data (see e2k.txt)
   tsukumijima/tsqyomi-models v6 (see tsqyomi.txt)
-  VOICEVOX/kanalizer-model v5 (see kanalizer.txt)
+  Mecari, Subako NLP, Gloop, Abseil, FlatBuffers, xxHash and MARISA.
+  The C++ reader adapts foreign_to_kana, number verbalization and romaji
+  lookup to WebAssembly. Model weights, reading overrides, frequency tables
+  and training data attribution are documented in ../mecari/licenses/README.md.
 
 JavaScript runtime dependencies:
   Preact, Preact Signals, @huggingface/tokenizers.
@@ -30,7 +32,7 @@ JavaScript runtime dependencies:
 
 Inference runtime:
   hanezu-rt checkpoint v2 (L-010), supplied prebuilt WebAssembly modules
-  and JavaScript glue. No third-party Rust crates or wasm-bindgen.
+  and JavaScript glue with the unused English model removed. No third-party Rust crates or wasm-bindgen.
 
 The original license texts are distributed beside this file and in the
 subdirectories listed above. Build-time translations do not include a

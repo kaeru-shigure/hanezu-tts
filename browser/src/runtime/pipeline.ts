@@ -3,9 +3,9 @@ import { JTalk, type Core } from "../frontend/core";
 import { decodeDictionary } from "../frontend/dictionary";
 import { Tsqyomi } from "../frontend/tsqyomi";
 import { UnknownReadings, recoverUnknown } from "../frontend/unknown";
-import { NGram, splitInput, type EnglishReader } from "../frontend/split";
+import { splitInput, type EnglishReader } from "../frontend/split";
 import { Weights } from "../model/safetensors";
-import { parseKanalizerDataset } from "../model/kanalizer";
+import { Mecari } from "../frontend/mecari";
 import { Duration } from "../model/duration";
 import {
   HanezuRT,
@@ -88,22 +88,13 @@ export class Pipeline {
         config.contract.frontend.phones,
         (njd) => recoverUnknown(njd, unknownReadings, unihan),
       );
-      const ngram = new NGram(await json("ngram.json"));
-      const kanalizer = own(
-        runtime.loadKanalizer(await read("kanalizer.safetensors")),
-      );
+      const english = await Mecari.load(read);
       const weightBytes = await readModelFile(read, "weight.safetensors");
       const weights = new Weights(weightBytes);
       const tts = own(runtime.loadTTS(weightBytes, configText));
       return new Pipeline(
         frontend,
-        {
-          dictionary: parseKanalizerDataset(
-            new TextDecoder().decode(await read("kanalizer-dataset.jsonl")),
-          ),
-          accepts: ngram.accepts,
-          read: (word) => kanalizer.read(word),
-        },
+        english,
         new Duration(weights, config.model.duration),
         tts,
         models,

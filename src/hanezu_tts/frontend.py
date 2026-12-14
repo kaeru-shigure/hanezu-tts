@@ -10,20 +10,17 @@ import json
 import re
 import unicodedata
 from dataclasses import dataclass
-from functools import lru_cache
 from pathlib import Path
 from threading import RLock
 
 import numpy as np
-from e2k import NGram
 
-from .kanalizer import Kanalizer, load_dictionary
+from .mecari import transliterate
 
 MAX_OPENJTALK_TEXT_CHARS = 256
 HIDDEN_OUTPUT = "/backbone/final_norm/LayerNormalization_output_0"
 TSQYOMI_REPO = "tsukumijima/tsqyomi-models"
 BOUNDARY_PATTERN = re.compile(r"[!?！？。]+(?:[」』\"'）)\]】]*[!?！？。]+)*[」』\"'）)\]】]*")
-ENGLISH_PATTERN = re.compile(r"[A-Z]+(?=[A-Z][a-z]|[^A-Za-z]|$)|[A-Z]?[a-z]+")
 VOWELS = frozenset(("a", "i", "u", "e", "o", "A", "I", "U", "E", "O", "N", "cl"))
 DEVOICED = frozenset(("A", "I", "U", "E", "O"))
 PAUSES = frozenset(("sil", "pau", "?"))
@@ -39,37 +36,11 @@ class FrontendOutput:
     words: tuple[dict, ...]
 
 
-@lru_cache(maxsize=1)
-def _get_english_dictionary() -> dict[str, str]:
-    return load_dictionary()
-
-
-@lru_cache(maxsize=1)
-def _get_ngram() -> NGram:
-    return NGram()
-
-
-@lru_cache(maxsize=1)
-def _get_kanalizer() -> Kanalizer:
-    return Kanalizer()
-
-
-def _english_reading(match: re.Match[str]) -> str:
-    word = match.group()
-    if word.isupper():
-        return word
-    reading = _get_english_dictionary().get(word.lower())
-    if reading is not None:
-        return reading
-    return _get_kanalizer()(word) if _get_ngram()(word) else word
-
-
 def normalize_text(text: str, *, preserve_newlines: bool = False) -> str:
-    """Normalize input and transliterate word-like English before chunking."""
-    whitespace = r"[^\S\n]+" if preserve_newlines else r"\s+"
-    text = re.sub(whitespace, " ", unicodedata.normalize("NFKC", text)).strip()
-    with _LOCK:
-        return ENGLISH_PATTERN.sub(_english_reading, text)
+    """Convert English spans and quantities before OpenJTalk chunking."""
+    text = re.sub(r"[^\S\n]+", " ", unicodedata.normalize("NFKC", text)).strip()
+    text = transliterate(text)
+    return text if preserve_newlines else re.sub(r"\s+", " ", text)
 
 
 def canonical_boundaries(text: str) -> tuple[str, frozenset[int]]:

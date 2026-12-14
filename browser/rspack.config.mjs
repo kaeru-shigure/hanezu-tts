@@ -1,5 +1,6 @@
 import { rspack } from "@rspack/core";
 import path from "node:path";
+const mecari = path.resolve("../src/hanezu_tts/mecari_data");
 const config = {
   devtool: "source-map",
   entry: "./src/main.tsx",
@@ -44,6 +45,7 @@ const config = {
     }),
     new rspack.CopyRspackPlugin({
       patterns: [
+        { from: mecari, to: "mecari" },
         {
           from: "public",
           to: ".",
@@ -73,6 +75,7 @@ export default (_env, argv) => ({
     ...config.devServer,
     static: [
       ...config.devServer.static,
+      { directory: mecari, publicPath: "/mecari", watch: false },
       ...(argv.mode === "development"
         ? [
             {

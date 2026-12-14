@@ -27,14 +27,6 @@
     "bytes": 797518,
     "source": "pyopenjtalk-plus@e7713f2d6d91f392f595df5e8998ff2b62c3b6f5/_unihan_readings_map.py"
   },
-  "ngram.json": {
-    "bytes": 11163531,
-    "source": "e2k==0.7.0/models/ngram.json.zip"
-  },
-  "kanalizer-dataset.jsonl": {
-    "bytes": 5570765,
-    "source": "https://huggingface.co/datasets/VOICEVOX/kanalizer-dataset/resolve/9920e8f5503e17a8b0647e0265e47923255df5dd/dataset/dataset.jsonl"
-  },
   "tsqyomi/model.onnx": {
     "bytes": 141194012,
     "source": "https://huggingface.co/tsukumijima/tsqyomi-models/resolve/917a89d2c93420d1c43213c1e0232b25f7a6aa5f/v6/model.onnx"
@@ -46,10 +38,6 @@
   "tsqyomi/metadata.json": {
     "bytes": 46404,
     "source": "https://huggingface.co/tsukumijima/tsqyomi-models/resolve/917a89d2c93420d1c43213c1e0232b25f7a6aa5f/v6/metadata.json"
-  },
-  "kanalizer.safetensors": {
-    "bytes": 4449826,
-    "source": "https://huggingface.co/VOICEVOX/kanalizer-model/resolve/223ea6044503992673ea8d24cb9c39082dab7497/model/c2k.safetensors"
   },
   "config.json": {
     "bytes": 4485,
@@ -64,13 +52,48 @@
     "source": "repository"
   },
   "runtime/hanezu_rt.wasm": {
-    "bytes": 349644,
-    "source": "hanezu-rt/dist (prebuilt)",
-    "sha256": "b392318e4fc6afb078247f90256b764d01a1a538fbde1fa88ff08829178ac5d4"
+    "bytes": 335320,
+    "source": "hanezu-rt/dist (prebuilt, unused English inference exports removed)",
+    "sha256": "4d5555003faab7a3ff6d9f67258123397d18e40cdc5d557e9f983fc45d655865"
   },
   "runtime/hanezu_rt.relaxed.wasm": {
-    "bytes": 348280,
-    "source": "hanezu-rt/dist (prebuilt)",
-    "sha256": "56cab4984d85291e4128d5d5a08354e3a96fcd9b0ef9f889574ac4c24946c0d3"
+    "bytes": 334058,
+    "source": "hanezu-rt/dist (prebuilt, unused English inference exports removed)",
+    "sha256": "f07fa43fac79025fbbe7a19c5b027d90611381cf79b3731052ac1cbbbaaefd01"
+  },
+  "mecari/reader.wasm": {
+    "bytes": 538115,
+    "source": "src/hanezu_tts/mecari_data/reader.wasm",
+    "sha256": "3096f76dc0a24b775ac20586c652e8395a22cfa32deda71fbfa8b55c5568b9a5"
+  },
+  "mecari/romaji.bin": {
+    "bytes": 4056,
+    "source": "src/hanezu_tts/mecari_data/romaji.bin",
+    "sha256": "8beacbad4a7f0159d4a536f1c47d6970385a57cc693d707458981441a9e8fd93"
+  },
+  "mecari/foreign_to_kana.bin": {
+    "bytes": 4309232,
+    "source": "src/hanezu_tts/mecari_data/foreign_to_kana.bin",
+    "sha256": "c0c5054891b4050df2d52e2d4c7cde64eb8455236c9d71a92255c6d56337279e"
+  },
+  "mecari/base.bin": {
+    "bytes": 1885512,
+    "source": "src/hanezu_tts/mecari_data/base.bin",
+    "sha256": "1e84189d7b74b5e32adafb0ef6f60ec3cc80fa18324a8b7f3c72a2b59c6d758a"
+  },
+  "mecari/rank.bin.gz": {
+    "bytes": 4918003,
+    "source": "src/hanezu_tts/mecari_data/rank.bin.gz",
+    "sha256": "590e0b285b32906942b1e1d3c69f732a409543a0a7872e47ab5d5e7f7c8be6a5"
+  },
+  "mecari/corrections.tsv": {
+    "bytes": 1992248,
+    "source": "src/hanezu_tts/mecari_data/corrections.tsv",
+    "sha256": "b4ee90fe444911994fd83f1f45285b581f974ce9716b95972ff0e57e3b93f270"
+  },
+  "mecari/units.tsv": {
+    "bytes": 2586,
+    "source": "src/hanezu_tts/mecari_data/units.tsv",
+    "sha256": "108ec52e1c671ae2867437156eb37e5ef90f8120383d0b92f57dcda84da519dd"
   }
 }
